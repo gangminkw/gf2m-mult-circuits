@@ -10,7 +10,7 @@ These circuits are upper-bound constructions obtained via local search / heurist
 
 Public SHA-256 timestamps (GitHub Gist):
 - `GF(2^12)` / `GF(2^7)` (2026-12-19): `https://gist.github.com/gangminkw/b7238116ce011f328f13ab23776c1df3`
-- `GF(2^13)` `gf13_0x201b/` (2026-12-19 17:44 UTC, `ROOT=c4fb6a4c3248f68897f3af6e73b9278fb11e9d268739af021aa81b18cf29d0e0`): `https://gist.github.com/gangminkw/59863f33d5db994a4139c46fb2218a49`
+- `GF(2^13)` `gf13_0x201b/` (2026-12-19 17:58 UTC, `ROOT=6ccb24982f0ee33410472885c2176ed40068ddf64ab41dd845f558d58b0c9bdb`): `https://gist.github.com/gangminkw/59863f33d5db994a4139c46fb2218a49`
 
 ## Summary & Comparisons
 
