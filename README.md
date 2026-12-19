@@ -16,14 +16,15 @@ All comparisons below are in the **standard polynomial basis** and **2-input `{A
 
 | Field | Modulus | Prior published circuits | Ours (`total = AND + XOR`) | Depth (AND depth) | Output depths | Layered floor |
 |---|---|---|---|---|---|---|
-| $\text{GF}(2^{12})$ | $x^{12}+x^3+1$ (`0x1009`) | Jain (Oct 2026) `final_f12.slp`: 210 (`78 + 132`), depth 17; $M(12)+22$ baseline: 229 | **207** (`81 + 126`) | **7** (1) | `[7, 6, 6, 7, 6, 6, 7, 6, 6, 7, 7, 7]` | 207 |
+| $\text{GF}(2^{12})$ | $x^{12}+x^3+1$ (`0x1009`) | VerifyHash `gf4096_1230_207_d7.slp` (2026-12-11, DOI `10.5281/zenodo.25080640`): **207** (`81 + 126`), depth **7** (3 outputs at d6, avg 6.75); Jain (Oct 2026) `final_f12.slp`: 210 (`78 + 132`), depth 17 | **207** (`81 + 126`) | **7** (1) | `[7, 6, 6, 7, 6, 6, 7, 6, 6, 7, 7, 7]` (6 outputs at d6, avg 6.50) | 207 |
 | $\text{GF}(2^7)$ | $x^7+x^3+1$ (`0x89`) | Jain (Oct 2026) `final_f73_d6.slp`: 83 (`32 + 51`), depth 6; CMT (2010) `slp_730.txt`: 85 (`40 + 45`), **depth 5** | **81** (`32 + 49`) | **6** (1) | `[6, 5, 6, 6, 6, 6, 6]` | 81 |
 
 Both circuits match the best published **unreduced** binary polynomial multiplier gate counts ($M(12) = 207$ of Find–Peralta 2019; $M(7) = 81$ of Bernstein 2009 / Find–Peralta 2019), absorbing modular reduction at `+0` net gate overhead, and sit directly on Swapnil Jain's Section 3.1 layered floor heuristic (`2K - m + d(alpha) + d(beta) + d(W)`).
 
 ## Provenance, Trade-offs, and Depth Lower-Bound Scope
 
-- **$\text{GF}(2^{12})$ (`0x1009`, 207 gates, depth 7)**:
+- **$\text{GF}(2^{12})$ (`0x1009`, 207 gates, depth 7 — matches prior art)**:
+  - **Prior art**: [`verifyhash/gf2m-multipliers`](https://github.com/verifyhash/gf2m-multipliers) (`circuits/gf4096_1230_207_d7.slp`, committed **2026-12-11**, Zenodo DOI `10.5281/zenodo.25080640`) already published a `207 = 81 AND + 126 XOR, max depth 7` circuit for `0x1009` (`[7, 7, 6, 7, 7, 7, 7, 6, 6, 7, 7, 7]`, 3 outputs at depth 6, mean depth `6.75`). Our circuit is an **independent reproduction** of the same `(207 gates, max depth 7)` metric with a slightly lower per-output depth profile (`6` outputs at depth 6, mean depth `6.50`).
   - **Provenance**: Reuses the 81-AND product set of Find and Peralta (2019) (`s_12_m_6.opt.rem`, 2-level Karatsuba over `3 x 3` schoolbook blocks: 30 top XORs + 81 ANDs), merges the `0x1009` modular reduction into the `12 x 81` output map, and synthesizes/rebalances the bottom layer in 96 XORs at depth 7.
   - **Trade-off**: Compared to `final_f12.slp` (210 = 78 AND + 132 XOR, depth 17), this achieves **-3 total gates** and **-10 depth**, with a **+3 AND / -6 XOR** trade-off. Where multiplicative complexity (AND count) is the primary metric, `final_f12.slp` uses 3 fewer AND gates (78 vs 81).
   - **Depth-6 impossibility (this decomposition only)**: The 81 AND bilinear forms have full $\mathbb{F}_2$-rank (`81/81`) and every AND gate attains its theoretical minimum arrival depth. Output `C11` uniquely sums 24 products (`9` at depth 1, `12` at depth 2, `3` at depth 3), yielding a depth-6 Kraft sum of `9/32 + 12/16 + 3/8 = 45/32 = 1.40625 > 1` (`C0` and `C10` also have `9/8 = 1.125 > 1`). Depth 6 is therefore impossible for **this fixed 81-AND bilinear decomposition + 2-input XOR post-layer** (this does not rule out depth 6 for other decompositions of `0x1009`).
