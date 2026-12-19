@@ -2,13 +2,15 @@
 
 Verified fan-in-2 `{AND, XOR}` **standard polynomial-basis** (`{1, x, ..., x^{m-1}}`) multiplier circuits for:
 
+- **$\text{GF}(2^{13}) \bmod (x^{13} + x^4 + x^3 + x + 1)$ (`0x201B`, Classic McEliece standard field)**: 7 discovered non-dominated circuits on `(Total Gates, Max Depth)` under strict sink-only outputs (`uses[C_k] == 0`), spanning **`265g` (`48 AND + 217 XOR`, depth 29)** to **`289g` (`98 AND + 191 XOR`, depth 8)**, plus 2 separate output-reuse-allowed variants (`264g/d30` 48-AND, `268g/d13` 90-AND). See [`gf13_0x201b/RESULTS.md`](gf13_0x201b/RESULTS.md).
 - **$\text{GF}(2^{12}) \bmod (x^{12} + x^3 + 1)$ (`0x1009`, Classic McEliece `mceliece348864`)**: **207 gates** (`81 AND + 126 XOR`), **depth 7**, AND depth 1.
 - **$\text{GF}(2^7) \bmod (x^7 + x^3 + 1)$ (`0x89`)**: **81 gates** (`32 AND + 49 XOR`), **depth 6**, AND depth 1.
 
 Both circuits are upper-bound constructions obtained via local search / heuristic linear-layer synthesis. **No global optimality or unrestricted total-gate lower bound is claimed** (and tower/composite-basis multipliers or richer gate sets such as `XNOR`/`MUX` are outside this model).
 
-Public SHA-256 timestamp (GitHub Gist, 2026-12-19):
-`https://gist.github.com/gangminkw/b7238116ce011f328f13ab23776c1df3`
+Public SHA-256 timestamps (GitHub Gist):
+- `GF(2^12)` / `GF(2^7)` (2026-12-19): `https://gist.github.com/gangminkw/b7238116ce011f328f13ab23776c1df3`
+- `GF(2^13)` `gf13_0x201b/` (2026-12-20, `ROOT=c4fb6a4c3248f68897f3af6e73b9278fb11e9d268739af021aa81b18cf29d0e0`): `https://gist.github.com/gangminkw/59863f33d5db994a4139c46fb2218a49`
 
 ## Summary & Comparisons
 
@@ -82,6 +84,22 @@ cd contrib/circuits && shasum -a 256 -c ../SHA256SUMS
 a626056f2d984864ccdbaf533b9824acf51ab70522ea039de70464507273268a  nist_slp/gf128-730-mult-81g-d6.slp
 8e3d37f74c15b2b9203c8fa80a5219aea106c2a5dfc0508f413653a4caad830b  nist_slp/verify_mceliece_gf12.py
 cc547e06a72b360dc891ec2f0defcab397d465a2c07a7e8ee01cc51b3bfab5d5  nist_slp/verify_slp.py
+```
+
+## $\text{GF}(2^{13})$ (`0x201B`, Classic McEliece) — `gf13_0x201b/`
+
+Full tables, caveats, baseline comparisons, and SHA-256 manifest are in [`gf13_0x201b/RESULTS.md`](gf13_0x201b/RESULTS.md). Summary of the 7 discovered non-dominated circuits on `(Total Gates, Max Depth)` with strict sink-only outputs (`reused=[]`, `AD=1`):
+
+- **`265g` (`48 AND + 217 XOR`), max depth 29** (avg 26.23) — `-18g (-6.4%)` vs Swapnil `final_f13.slp` (`283g/94A/d29`), `-83g (-23.9%), +1d` vs VerifyHash `mceliece_gf2_13_mul_sym_48and.slp` (`348g/48A/d28`, seed for our 48-AND search), `-4.0%` vs our internally derived Find–Peralta merged-reduction baseline (`276g`).
+- **`267g` (`48 AND + 219 XOR`), max depth 27** (avg 24.00) and **`268g` (`48 AND + 220 XOR`), max depth 25** (avg 22.15).
+- **`269g` (`90 AND + 179 XOR`), max depth 11** (avg 9.54), **`270g` (`90 AND + 180 XOR`), max depth 10** (avg 9.23), **`272g` (`90 AND + 182 XOR`), max depth 9** (avg 8.85).
+- **`289g` (`98 AND + 191 XOR`), max depth 8** (avg 8.00) — attains conditional Kraft LB (`D=8`, `K(C11,7)=41/32>1`) for the fixed `spec_274` 98-AND decomposition.
+- Separate output-reuse-allowed variants under `gf13_0x201b/reuse_allowed_slp/`: **`264g/d30`** (`48A`, `reused=[3,7,8]`) and **`268g/d13`** (`90A`, `reused=[0,7]`).
+
+```sh
+cd gf13_0x201b
+python3 verify_mceliece_gf13.py
+shasum -a 256 -c SHA256SUMS
 ```
 
 ## License
