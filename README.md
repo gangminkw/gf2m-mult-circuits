@@ -6,11 +6,11 @@ Verified fan-in-2 `{AND, XOR}` **standard polynomial-basis** (`{1, x, ..., x^{m-
 - **$\text{GF}(2^{12}) \bmod (x^{12} + x^3 + 1)$ (`0x1009`, Classic McEliece `mceliece348864`)**: **207 gates** (`81 AND + 126 XOR`), **depth 7**, AND depth 1.
 - **$\text{GF}(2^7) \bmod (x^7 + x^3 + 1)$ (`0x89`)**: **81 gates** (`32 AND + 49 XOR`), **depth 6**, AND depth 1.
 
-Both circuits are upper-bound constructions obtained via local search / heuristic linear-layer synthesis. **No global optimality or unrestricted total-gate lower bound is claimed** (and tower/composite-basis multipliers or richer gate sets such as `XNOR`/`MUX` are outside this model).
+These circuits are upper-bound constructions obtained via local search / heuristic linear-layer synthesis. **No global optimality or unrestricted total-gate lower bound is claimed** (and tower/composite-basis multipliers or richer gate sets such as `XNOR`/`MUX` are outside this model).
 
 Public SHA-256 timestamps (GitHub Gist):
 - `GF(2^12)` / `GF(2^7)` (2026-12-19): `https://gist.github.com/gangminkw/b7238116ce011f328f13ab23776c1df3`
-- `GF(2^13)` `gf13_0x201b/` (2026-12-20, `ROOT=c4fb6a4c3248f68897f3af6e73b9278fb11e9d268739af021aa81b18cf29d0e0`): `https://gist.github.com/gangminkw/59863f33d5db994a4139c46fb2218a49`
+- `GF(2^13)` `gf13_0x201b/` (2026-12-19 17:44 UTC, `ROOT=c4fb6a4c3248f68897f3af6e73b9278fb11e9d268739af021aa81b18cf29d0e0`): `https://gist.github.com/gangminkw/59863f33d5db994a4139c46fb2218a49`
 
 ## Summary & Comparisons
 
