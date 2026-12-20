@@ -58,7 +58,7 @@ Because `usnistgov/Circuits` permits reusing output wires as inputs to subsequen
 
 1. **48-AND is NOT a new bilinear-complexity record or optimum:**
    - The Winograd/Fiduccia–Zalcstein lower bound for $\mathbb{F}_{2^{13}}$ is $2n - 1 = 25$.
-   - Theoretical bilinear-complexity upper bounds $\mu_2(13)$ from algebraic-curve (Chudnovsky–Chudnovsky) constructions are studied separately in the literature (consult primary tables directly for exact proven bounds); this work makes no claim of optimality on AND-gate count.
+   - Table 2 of Ballet et al. (arXiv:1906.07456) lists μ₂^sym(12) ≤ 42 and μ₂^sym(13) ≤ 48 as the best published upper bounds for small fields. 48 ANDs therefore matches the best published bound we know of; it is not shown to be tight.
    - **What this work actually achieved:** Starting from VerifyHash's existing symmetric 48-AND decomposition (`348g`, `300 XOR`, `F=212`), bilinear flip-graph search sparsified the tensor to `F=206` (`u=39, v=39, w=45`), and linear-SLP optimization (`wt_opt_zr`) reduced the XOR count from `300` to `217` (`265g`, strict `reused=[]`) or `216` (`264g`, reuse-allowed). We make **no** claim that `48` ANDs is a new theoretical bilinear-rank record or optimum.
 2. **Depth-8 Kraft lower bound on `289g/d8` is conditional on the fixed 98-AND split:**
    - The proof `Kraft(C11, D=7) = 41/32 = 1.2812 > 1 ⇒ D >= 8` applies **only** when fixing the `spec_274` 98-AND Karatsuba bilinear decomposition — it is **not** a field-wide minimum depth for `GF(2^13) mod 0x201B`.

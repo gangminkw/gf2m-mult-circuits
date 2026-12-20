@@ -15,4 +15,4 @@ b3e9794c7ae9feb87baeb80fb4350e7de64c8b7b689c9a8fb552df0f5bec359f  contrib_slp/f1
 5487767c23d422cacd013cb693dfdf962779e1db26238114e688bcf8bcddf431  reuse_allowed_slp/gf8192-13-4-3-1-0-mult-264g-d30-48a-reuse.slp
 3ce8cc71caf9bd4e5baf33ca6c4901e73443ae996571a01a7055c147ad5b6f15  reuse_allowed_slp/gf8192-13-4-3-1-0-mult-268g-d13-reuse.slp
 d2bfcb99f83a0fd122aac5ac85ed83e603f889bf0f7134501d2b7ab4862474a9  verify_mceliece_gf13.py
-665708b477fd5939c7530ece072bb93d5abf9268f8e118c8778b1d718b6d0b38  RESULTS.md
+b9bec923304924c05dfd9e9d8ec2a5342eeca40d240cfa0752fe8429fb2e4c40  RESULTS.md

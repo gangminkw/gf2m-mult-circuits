@@ -1,0 +1,150 @@
+{
+  "avx2": {
+    "schoolbook_361g": {
+      "tp_cycles": 118.56,
+      "lat_cycles": 118.58,
+      "total_insns": 514,
+      "logic_insns": 360,
+      "stack_mem_insns": 234,
+      "vpternlog": 0
+    },
+    "verifyhash_348g": {
+      "tp_cycles": 152.46,
+      "lat_cycles": 149.63,
+      "total_insns": 652,
+      "logic_insns": 348,
+      "stack_mem_insns": 373,
+      "vpternlog": 0
+    },
+    "swapnil_283g": {
+      "tp_cycles": 112.61,
+      "lat_cycles": 111.04,
+      "total_insns": 490,
+      "logic_insns": 283,
+      "stack_mem_insns": 260,
+      "vpternlog": 0
+    },
+    "ours_264g_d30": {
+      "tp_cycles": 109.79,
+      "lat_cycles": 113.34,
+      "total_insns": 461,
+      "logic_insns": 264,
+      "stack_mem_insns": 247,
+      "vpternlog": 0
+    },
+    "ours_265g_d29": {
+      "tp_cycles": 102.46,
+      "lat_cycles": 101.26,
+      "total_insns": 462,
+      "logic_insns": 265,
+      "stack_mem_insns": 232,
+      "vpternlog": 0
+    },
+    "ours_268g_d25": {
+      "tp_cycles": 104.38,
+      "lat_cycles": 104.21,
+      "total_insns": 454,
+      "logic_insns": 268,
+      "stack_mem_insns": 239,
+      "vpternlog": 0
+    },
+    "ours_269g_d11": {
+      "tp_cycles": 107.5,
+      "lat_cycles": 106.5,
+      "total_insns": 490,
+      "logic_insns": 269,
+      "stack_mem_insns": 254,
+      "vpternlog": 0
+    },
+    "ours_272g_d9": {
+      "tp_cycles": 107.85,
+      "lat_cycles": 105.1,
+      "total_insns": 465,
+      "logic_insns": 272,
+      "stack_mem_insns": 228,
+      "vpternlog": 0
+    },
+    "ours_289g_d8": {
+      "tp_cycles": 111.15,
+      "lat_cycles": 112.25,
+      "total_insns": 497,
+      "logic_insns": 289,
+      "stack_mem_insns": 262,
+      "vpternlog": 0
+    }
+  },
+  "avx512": {
+    "schoolbook_361g": {
+      "tp_cycles": 85.3,
+      "lat_cycles": 85.19,
+      "total_insns": 322,
+      "logic_insns": 225,
+      "stack_mem_insns": 41,
+      "vpternlog": 135
+    },
+    "verifyhash_348g": {
+      "tp_cycles": 144.43,
+      "lat_cycles": 143.89,
+      "total_insns": 551,
+      "logic_insns": 267,
+      "stack_mem_insns": 253,
+      "vpternlog": 82
+    },
+    "swapnil_283g": {
+      "tp_cycles": 102.57,
+      "lat_cycles": 104.09,
+      "total_insns": 389,
+      "logic_insns": 200,
+      "stack_mem_insns": 163,
+      "vpternlog": 85
+    },
+    "ours_264g_d30": {
+      "tp_cycles": 99.85,
+      "lat_cycles": 101.21,
+      "total_insns": 392,
+      "logic_insns": 208,
+      "stack_mem_insns": 142,
+      "vpternlog": 57
+    },
+    "ours_265g_d29": {
+      "tp_cycles": 101.74,
+      "lat_cycles": 99.68,
+      "total_insns": 391,
+      "logic_insns": 207,
+      "stack_mem_insns": 140,
+      "vpternlog": 58
+    },
+    "ours_268g_d25": {
+      "tp_cycles": 112.15,
+      "lat_cycles": 114.51,
+      "total_insns": 385,
+      "logic_insns": 206,
+      "stack_mem_insns": 139,
+      "vpternlog": 62
+    },
+    "ours_269g_d11": {
+      "tp_cycles": 114.03,
+      "lat_cycles": 116.15,
+      "total_insns": 381,
+      "logic_insns": 192,
+      "stack_mem_insns": 152,
+      "vpternlog": 78
+    },
+    "ours_272g_d9": {
+      "tp_cycles": 105.6,
+      "lat_cycles": 105.63,
+      "total_insns": 370,
+      "logic_insns": 192,
+      "stack_mem_insns": 125,
+      "vpternlog": 81
+    },
+    "ours_289g_d8": {
+      "tp_cycles": 101.11,
+      "lat_cycles": 103.89,
+      "total_insns": 386,
+      "logic_insns": 206,
+      "stack_mem_insns": 144,
+      "vpternlog": 84
+    }
+  }
+}
